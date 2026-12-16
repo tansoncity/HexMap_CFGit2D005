@@ -1,8 +1,5 @@
 using UnityEngine;
 using System;
-using Unity.VisualScripting;
-
-
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -61,14 +58,15 @@ public class HexMapPainter : MonoBehaviour
     private void PlaceBlockOnClick(Vector3 mousePosition)
     {
         var ray = HandleUtility.GUIPointToWorldRay(mousePosition);
-        if (Physics.Raycast(ray, out var raycastHit))
+        if (Physics.Raycast(ray, out var raycastHit)
+            && raycastHit.collider.TryGetComponent<HexTile>(out var tile))
         {
-            var tile = raycastHit.collider.transform;
-            while (tile.childCount > 0)
+            if (tile.Block)
             {
-                DestroyImmediate(tile.GetChild(0).gameObject);
+                DestroyImmediate(tile.Block);
             }
-            PrefabUtility.InstantiatePrefab(_blockPrefabs[_selectedBlock], tile);
+            PrefabUtility.InstantiatePrefab(_blockPrefabs[_selectedBlock], 
+                tile.transform);
         }
     }
 #endif    

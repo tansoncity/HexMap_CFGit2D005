@@ -11,9 +11,8 @@ GameObject:
   - component: {fileID: 810273760038308926}
   - component: {fileID: 7429771647227479858}
   - component: {fileID: 3269083126545461985}
-  - component: {fileID: 4258926423456679298}
   m_Layer: 0
-  m_Name: SeaBlock
+  m_Name: DirtBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59,7 +58,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 79690a2dee0c745cc9c6cff23e2be6e4, type: 2}
+  - {fileID: 2100000, guid: 6086d68a2673c4e839cb19582ae214e6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -90,26 +89,4 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8971682735120352973}
-  m_Mesh: {fileID: 4300000, guid: 977e7870c9fbd4e15934d1ff10df218d, type: 2}
---- !u!64 &4258926423456679298
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8971682735120352973}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 977e7870c9fbd4e15934d1ff10df218d, type: 2}
