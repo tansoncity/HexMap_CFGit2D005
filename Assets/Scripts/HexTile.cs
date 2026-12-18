@@ -1,18 +1,37 @@
-using System;
 using UnityEngine;
-using UnityEngine.InputSystem.XR.Haptics;
 
 public class HexTile : MonoBehaviour
 {
     [SerializeField] private int _row;
     [SerializeField] private int _col;
 
-    [SerializeField] GameObject _block;
+    [SerializeField] HexBlock _block;
 
-    public GameObject Block
+    public HexBlock Block
     {
         get => _block;
         set => _block = value;
+    }
+
+    private bool _isSelected;
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            _isSelected = value;
+            if (_blockRenderer)
+            {
+                if (_isSelected)
+                {
+                    _blockRenderer.material.color = Color.maroon;
+                }
+                else
+                {
+                    ResetColor();
+                }
+            }            
+        }
     }
 
     private Renderer _blockRenderer;
@@ -25,13 +44,27 @@ public class HexTile : MonoBehaviour
         _col = col;
     }
 
-    private void Start() 
+    private void OnEnable() 
     {
+        print("Tile enable");
         _blockRenderer = _block.GetComponent<Renderer>();
+        if (_blockRenderer == null) return;
         _sharedMaterial = _blockRenderer.sharedMaterial;
     }
 
-    public void HighLight() => _blockRenderer.material.color = Color.green;
+    public void HighLight()
+    {
+        if (_blockRenderer)
+        {
+          _blockRenderer.material.color = Color.green;
+        }
+    }
 
-    public void ResetColor() => _blockRenderer.sharedMaterial = _sharedMaterial;
+    public void ResetColor() 
+    { 
+        if (_blockRenderer)
+        {
+            _blockRenderer.sharedMaterial = _sharedMaterial;
+        }
+    }
 }

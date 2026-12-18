@@ -16,7 +16,7 @@ public class HexMapGenerator : MonoBehaviour
     [SerializeField] private int _numberOfCols;
     [SerializeField] private Transform _mapContainter;
     [SerializeField] private HexMap _map;
-    [SerializeField] private GameObject _defaultBlock;
+    [SerializeField] private HexBlock _defaultBlock;
 
 #if UNITY_EDITOR
     [ContextMenu("Generate map")]
@@ -43,7 +43,7 @@ public class HexMapGenerator : MonoBehaviour
                 if (_defaultBlock != null)
                 {
                     var newBlock = PrefabUtility.InstantiatePrefab(
-                        _defaultBlock, newTile.transform) as GameObject;
+                        _defaultBlock, newTile.transform) as HexBlock;
                     newTile.Block = newBlock;
                 }
                 tileList.Add(newTile);            

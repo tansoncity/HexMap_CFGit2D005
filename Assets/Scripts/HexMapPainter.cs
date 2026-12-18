@@ -1,5 +1,4 @@
 using UnityEngine;
-using System;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -9,7 +8,7 @@ using UnityEditor;
 public class HexMapPainter : MonoBehaviour
 {
     [SerializeField] private Transform _mapContainer;
-    [SerializeField] private Transform[] _blockPrefabs;
+    [SerializeField] private HexBlock[] _blockPrefabs;
     [SerializeField] private int _selectedBlock;
 
 #if UNITY_EDITOR    
@@ -61,12 +60,18 @@ public class HexMapPainter : MonoBehaviour
         if (Physics.Raycast(ray, out var raycastHit)
             && raycastHit.collider.TryGetComponent<HexTile>(out var tile))
         {
+            var blockPrefab = _blockPrefabs[_selectedBlock];
+            if (tile.Block != null && tile.Block.BlockType == blockPrefab.BlockType) return;
+
+            Undo.RecordObject(tile, "Place a block");
             if (tile.Block)
             {
-                DestroyImmediate(tile.Block);
+                DestroyImmediate(tile.Block.gameObject);
             }
-            PrefabUtility.InstantiatePrefab(_blockPrefabs[_selectedBlock], 
-                tile.transform);
+
+            tile.Block = PrefabUtility.InstantiatePrefab(blockPrefab, tile.transform) 
+                as HexBlock;
+            EditorUtility.SetDirty(tile);
         }
     }
 #endif    

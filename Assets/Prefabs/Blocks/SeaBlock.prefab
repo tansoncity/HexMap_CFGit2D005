@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 810273760038308926}
   - component: {fileID: 7429771647227479858}
   - component: {fileID: 3269083126545461985}
+  - component: {fileID: 892618332833176239}
   m_Layer: 0
   m_Name: SeaBlock
   m_TagString: Untagged
@@ -90,3 +91,16 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8971682735120352973}
   m_Mesh: {fileID: 4300000, guid: 977e7870c9fbd4e15934d1ff10df218d, type: 2}
+--- !u!114 &892618332833176239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8971682735120352973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574b6c2d427704791ad01dae4a42f5d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HexBlock
+  _blockType: 1

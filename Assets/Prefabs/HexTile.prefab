@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3269083126545461985}
   - component: {fileID: 4258926423456679298}
   - component: {fileID: 2389573419458008141}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: HexTile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
